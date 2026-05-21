@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTTHcuaphuc</title>
+</head>
+
+<body>
+    <form action="">
+        <table bgcolor="white" border="1" cellspacing="0" cellpadding="10" width="300px" align="center">
+            <tr>
+                <td>
+                    <label for="maSach">Mã sách</label>
+                </td>
+                <td>
+                    <input id="maSach" type="text">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="tenSach">Tên sách</label>
+                </td>
+                <td>
+                    <input id="tenSach" type="text">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="tacGia">Tác giả</label>
+                </td>
+                <td>
+                    <input id="tacGia" type="text">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="namXB">Năm xuất bản</label>
+                </td>
+                <td>
+                    <input id="namXB" type="number">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="button" onclick="themSach()">Thêm sách</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <h2 align="center">Giá sách của MHPhucs</h2>
+    <table border="1" cellspacing="0" cellpadding="10" width="600px" align="center">
+        <thead>
+            <tr bgcolor="#e0e0e0">
+                <th>Mã sách</th>
+                <th>Tên sách</th>
+                <th>Tác giả</th>
+                <th>Năm xuất bản</th>
+            </tr>
+        </thead>
+        <tbody id="giaSach"></tbody>
+    </table>
+
+    <script>
+        const books = [
+            {
+                maSach: "S001",
+                tenSach: "Lap trinh Javascript",
+                tacGia: "Nguyen Van A",
+                namXB: 2022
+            },
+            {
+                maSach: "S002",
+                tenSach: "HTML CSS co ban",
+                tacGia: "Tran Thi B",
+                namXB: 2021
+            }
+        ];
+
+        function hienGiaSach() {
+            const giaSach = document.getElementById('giaSach');
+
+            giaSach.innerHTML = books.map(function (book) {
+                return `
+                    <tr>
+                        <td>${book.maSach}</td>
+                        <td>${book.tenSach}</td>
+                        <td>${book.tacGia}</td>
+                        <td>${book.namXB}</td>
+                    </tr>
+                `;
+            }).join('')
+        }
+        hienGiaSach()
+        function themSach(event) {
+            if (event) {
+                event.preventDefault()
+            }
+            const maSach = document.getElementById('maSach').value.trim()
+            const tenSach = document.getElementById('tenSach').value.trim()
+            const tacGia = document.getElementById('tacGia').value.trim()
+            const namXBInput = document.getElementById('namXB').value.trim()
+            let namXB = 0;
+            const namHienTai = new Date().getFullYear()
+            const errors = []
+            if (maSach === '') {
+                errors.push('Mã sách không được để trống.');
+            }
+            if (tenSach === '') {
+                errors.push('Tên sách không được để trống.')
+            }
+            if (tacGia === '') {
+                errors.push('Tác giả không được để trống.')
+            }
+            if (namXBInput === '') {
+                errors.push('Năm xuất bản không được để trống.')
+            } else if (!/^\d+$/.test(namXBInput)) {
+                errors.push('Năm xuất bản phải là kiểu số nguyên.')
+            } else {
+                namXB = Number(namXBInput)
+
+                if (namXB < 1900 || namXB > namHienTai) {
+                    errors.push('Năm xuất bản phải nằm trong khoảng từ 1900 đến ' + namHienTai + '.')
+                }
+            }
+            if (maSach !== '') {
+                const maSachDaTonTai = books.some(function (book) {
+                    return book.maSach.toLowerCase() === maSach.toLowerCase()
+                });
+
+                if (maSachDaTonTai) {
+                    errors.push('Mã sách đã tồn tại, vui lòng nhập mã khác.')
+                }
+            }
+            if (errors.length > 0) {
+                alert(errors.join('\n'))
+                return;
+            }
+            books.push({
+                maSach: maSach,
+                tenSach: tenSach,
+                tacGia: tacGia,
+                namXB: namXB
+            });
+            hienGiaSach();
+            document.getElementById('maSach').value = ''
+            document.getElementById('tenSach').value = ''
+            document.getElementById('tacGia').value = ''
+            document.getElementById('namXB').value = ''
+            alert('Thêm sách thành công!')
+        }
+    </script>
+</body>
+
+</html>
